@@ -1,0 +1,258 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 134217728 bytes. Error detail: G1 virtual space
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_windows.cpp:3898), pid=14904, tid=17892
+#
+# JRE version:  (21.0.7+9) (build )
+# Java VM: OpenJDK 64-Bit Server VM (21.0.7+9-b895.130, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Djava.rmi.server.hostname=127.0.0.1 -Duser.timezone=UTC -Xmx2048m -Xms128m -Djdbc.classpath=D:\LOCAL\TEMP\RemoteDriver5.classpath.txt --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.desktop/java.awt.peer=ALL-UNNAMED --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=jdk.unsupported/sun.misc=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 com.intellij.database.remote.RemoteJdbcServer com.mysql.cj.jdbc.Driver
+
+Host: AMD Ryzen 5 6600H with Radeon Graphics         , 12 cores, 15G,  Windows 11 , 64 bit Build 26100 (10.0.26100.7019)
+Time: Mon Dec  8 10:27:11 2025 SE Asia Standard Time elapsed time: 0.008394 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000012d1c81c980):  JavaThread "Unknown thread" [_thread_in_vm, id=17892, stack(0x0000002709100000,0x0000002709200000) (1024K)]
+
+Stack: [0x0000002709100000,0x0000002709200000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x6e6049]
+V  [jvm.dll+0x8c4343]
+V  [jvm.dll+0x8c689e]
+V  [jvm.dll+0x8c6f83]
+V  [jvm.dll+0x289266]
+V  [jvm.dll+0x6e28c5]
+V  [jvm.dll+0x6d634a]
+V  [jvm.dll+0x36388b]
+V  [jvm.dll+0x36b456]
+V  [jvm.dll+0x3bd7e6]
+V  [jvm.dll+0x3bdab8]
+V  [jvm.dll+0x335fdc]
+V  [jvm.dll+0x336ccb]
+V  [jvm.dll+0x88b7a9]
+V  [jvm.dll+0x3ca9b8]
+V  [jvm.dll+0x8747f8]
+V  [jvm.dll+0x45f3ce]
+V  [jvm.dll+0x4610b1]
+C  [jli.dll+0x52ab]
+C  [ucrtbase.dll+0x37b0]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0x8c53c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ff9fe54b148, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+  0x0000012d1ec5adc0 WorkerThread "GC Thread#0"                     [id=26436, stack(0x0000002709200000,0x0000002709300000) (1024K)]
+  0x0000012d1ec6cb30 ConcurrentGCThread "G1 Main Marker"            [id=26880, stack(0x0000002709300000,0x0000002709400000) (1024K)]
+  0x0000012d1ec6dce0 WorkerThread "G1 Conc#0"                       [id=22636, stack(0x0000002709400000,0x0000002709500000) (1024K)]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff9fdc390b7]
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x00007ff9fe5bfab8] Heap_lock - owner thread: 0x0000012d1c81c980
+
+Heap address: 0x0000000080000000, size: 2048 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 12 size 40 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+
+Heap:
+ garbage-first heap   total 0K, used 0K [0x0000000080000000, 0x0000000100000000)
+  region size 1024K, 0 young (0K), 0 survivors (0K)
+ Metaspace       used 0K, committed 0K, reserved 0K
+  class space    used 0K, committed 0K, reserved 0K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+
+Card table byte_map: [0x0000012d32590000,0x0000012d32990000] _byte_map_base: 0x0000012d32190000
+
+Marking Bits: (CMBitMap*) 0x0000012d1ec5b3d0
+ Bits: [0x0000012d32990000, 0x0000012d34990000)
+
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.006 Loaded shared library C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\java.dll
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (0 events):
+No events
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+0x00007ff710ef0000 - 0x00007ff710efa000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\java.exe
+0x00007ffabea60000 - 0x00007ffabecc8000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ffabdbf0000 - 0x00007ffabdcb9000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ffabbd20000 - 0x00007ffabc118000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ffabc290000 - 0x00007ffabc3db000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ffaaca50000 - 0x00007ffaaca6b000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\VCRUNTIME140.dll
+0x00007ffaad040000 - 0x00007ffaad058000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\jli.dll
+0x00007ffabe140000 - 0x00007ffabe307000 	C:\WINDOWS\System32\USER32.dll
+0x00007ffaa0660000 - 0x00007ffaa08f4000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7019_none_3e06ffa0e335b8a8\COMCTL32.dll
+0x00007ffabc6a0000 - 0x00007ffabc6c7000 	C:\WINDOWS\System32\win32u.dll
+0x00007ffabdf90000 - 0x00007ffabe039000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ffabcc30000 - 0x00007ffabcc5b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ffabc6d0000 - 0x00007ffabc7fc000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ffabbbb0000 - 0x00007ffabbc53000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ffabcc60000 - 0x00007ffabcc91000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ffaacec0000 - 0x00007ffaacecc000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\vcruntime140_1.dll
+0x00007ffaacfb0000 - 0x00007ffaad03d000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\msvcp140.dll
+0x00007ff9fd8f0000 - 0x00007ff9fe6b1000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\server\jvm.dll
+0x00007ffabd4d0000 - 0x00007ffabd584000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ffabd7b0000 - 0x00007ffabd856000 	C:\WINDOWS\System32\sechost.dll
+0x00007ffabd590000 - 0x00007ffabd6a8000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ffabdef0000 - 0x00007ffabdf64000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ffabba30000 - 0x00007ffabba8e000 	C:\WINDOWS\SYSTEM32\POWRPROF.dll
+0x00007ffaad260000 - 0x00007ffaad26b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ffab01a0000 - 0x00007ffab01d5000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ffabba10000 - 0x00007ffabba24000 	C:\WINDOWS\SYSTEM32\UMPDC.dll
+0x00007ffaba940000 - 0x00007ffaba95b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ffaab820000 - 0x00007ffaab82a000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\jimage.dll
+0x00007ffab8da0000 - 0x00007ffab8fe2000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ffabd860000 - 0x00007ffabdbeb000 	C:\WINDOWS\System32\combase.dll
+0x00007ffabe040000 - 0x00007ffabe117000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ffaa6f60000 - 0x00007ffaa6f9c000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ffabc470000 - 0x00007ffabc515000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ffaab800000 - 0x00007ffaab820000 	C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\java.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7019_none_3e06ffa0e335b8a8;C:\Program Files\JetBrains\PhpStorm 2025.1.3\jbr\bin\server
+
+VM Arguments:
+jvm_args: -Djava.rmi.server.hostname=127.0.0.1 -Duser.timezone=UTC -Xmx2048m -Xms128m -Djdbc.classpath=D:\LOCAL\TEMP\RemoteDriver5.classpath.txt --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.desktop/java.awt.peer=ALL-UNNAMED --add-opens=java.desktop/java.awt=ALL-UNNAMED --add-opens=jdk.unsupported/sun.misc=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 
+java_command: com.intellij.database.remote.RemoteJdbcServer com.mysql.cj.jdbc.Driver
+java_class_path (initial): C:\Program Files\JetBrains\PhpStorm 2025.1.3\lib\util_rt.jar;C:\Program Files\JetBrains\PhpStorm 2025.1.3\lib\util-8.jar;C:\Program Files\JetBrains\PhpStorm 2025.1.3\lib\groovy.jar;C:\Program Files\JetBrains\PhpStorm 2025.1.3\plugins\DatabaseTools\lib\jdbc-console.jar;C:\Program Files\JetBrains\PhpStorm 2025.1.3\lib\modules\intellij.grid.types.jar;C:\Program Files\JetBrains\PhpStorm 2025.1.3\lib\util.jar;C:\Program Files\JetBrains\PhpStorm 2025.1.3\lib\bouncy-castle.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 3                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 10                                        {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 134217728                                 {product} {command line}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 2147483648                                {product} {command line}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 134217728                                 {product} {command line}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2147483648                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Environment Variables:
+JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.8.9-hotspot
+PATH=C:\Users\Bagas Prayoga\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\Bagas Prayoga\AppData\Local\Programs\Python\Python313\;C:\Program Files\Eclipse Adoptium\jdk-21.0.8.9-hotspot\bin;C:\Program Files\Eclipse Adoptium\jdk-17.0.15.6-hotspot\bin;C:\Program Files\Common Files\Oracle\Java\javapath;D:\Download\src\flutter\bin;C:\Windows\System32;C:\Windows\System32\WindowsPowerShell\v1.0;D:\KULIAH\laragon\www\loneocr\backend\waifu2x-ncnn-vulkan-20220728-windows;D:\KULIAH\kubernetes\Minikube;C:\ProgramData\miniconda3;C:\ProgramData\miniconda3\Scripts;C:\ProgramData\chocolatey\bin;C:\Program Files\CMake\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\cloudflared\;C:\Program Files\Git\cmd;C:\Program Files\Kubernetes\Minikube;D:\KULIAH\laragon\yarn\bin\;C:\Program Files\PuTTY\;C:\Program Files\Go\bin;C:\Program Files\Cloudflare\Cloudflare WARP\;C:\Program Files\nodejs\;C:\Program Files\dotnet\;D:\PROTEK\laragon\bin\php\php-8.3.26-Win32-vs16-x64;C:\composer;C:\Users\Bagas Prayoga\AppData\Local\Yarn\config\global\node_modules\.bin;C:\Users\Bagas Prayoga\AppData\Roaming\Composer\vendor\bin;D:\KULIAH\laragon\bin;D:\KULIAH\laragon\bin\apache\httpd-2.4.54-win64-VS16\bin;D:\KULIAH\laragon\bin\composer;D:\KULIAH\laragon\bin\git\bin;D:\KULIAH\laragon\bin\git\cmd;D:\KULIAH\laragon\bin\git\mingw64\bin;D:\KULIAH\laragon\bin\git\usr\bin;D:\KULIAH\laragon\bin\go\bin;D:\KULIAH\laragon\bin\laragon\utils;D:\KULIAH\laragon\bin\mysql\mysql-8.0.30-winx64\bin;D:\KULIAH\laragon\bin\nginx\nginx-1.22.0;D:\KULIAH\laragon\bin\ngrok;D:\KULIAH\laragon\bin\nodejs\node-v18;D:\KULIAH\laragon\bin\notepad++;D:\KULIAH\laragon\bin\pocketbase;D:\KULIAH\laragon\bin\postgresql\postgresql-14.5-1\bin;D:\KULIAH\laragon\bin\python\python-3.10;D:\KULIAH\laragon\bin\python\python-3.10\Scripts;D:\KULIAH\laragon\bin\redis\redis-x64-5.0.14.1;D:\KULIAH\laragon\bin\telnet;D:\KULIAH\laragon\bin\yarn\bin;D:\KULIAH\laragon\usr\bin;D:\Download\src\flutter\bin;C:\Users\Bagas Prayoga\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Bagas Prayoga\AppData\Local\Microsoft\WindowsApps;C:\Users\Bagas Prayoga\AppData\Local\GitHubDesktop\bin;C:\Program Files\Go\bin;C:\Program Files\JetBrains\PhpStorm 2025.1.3\bin;C:\Users\Bagas Prayoga\.bun\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.1.4.1\bin;;C:\src\flutter;C:\Users\Bagas Prayoga\go\bin;C:\Users\Bagas Prayoga\AppData\Roaming\npm;C:\Users\Bagas Prayoga\AppData\Local\Pub\Cache\bin;D:\PROTEK\laragon\bin\php\php-8.3.26-Win32-vs16-x64;
+USERNAME=Bagas Prayoga
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD
+TMP=D:\LOCAL\TEMP
+TEMP=D:\TEMP
+
+
+
+
+Periodic native trim disabled
+
+JNI global refs:
+JNI global refs: 0, weak refs: 0
+
+JNI global refs memory usage: 0, weak refs: 0
+
+Process memory usage:
+Resident Set Size: 12992K (0% of 15988544K total physical memory with 2207432K free physical memory)
+
+OOME stack traces (most recent first):
+Classloader memory used:
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 26100 (10.0.26100.7019)
+OS uptime: 1 days 21:10 hours
+Hyper-V role detected
+
+CPU: total 12 (initial active 12) (12 cores per cpu, 2 threads per core) family 25 model 68 stepping 1 microcode 0xa404102, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4a, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, sha, fma, vzeroupper, clflush, clflushopt, hv, rdtscp, rdpid, fsrm, f16c, cet_ss
+Processor Information for the first 12 processors :
+  Max Mhz: 3301, Current Mhz: 3301, Mhz Limit: 3301
+
+Memory: 4k page, system-wide physical 15613M (2155M free)
+TotalPageFile size 30337M (AvailPageFile size 69M)
+current process WorkingSet (physical memory assigned to process): 12M, peak: 12M
+current process commit charge ("private bytes"): 64M, peak: 192M
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.7+9-b895.130) for windows-amd64 JRE (21.0.7+9-b895.130), built on 2025-05-13 by "builduser" with MS VC++ 16.10 / 16.11 (VS2019)
+
+END.
